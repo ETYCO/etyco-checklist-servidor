@@ -173,21 +173,22 @@ function est(d,b){return (d.b[b.id]||{}).e||""}
 function actual(d,bl){for(var i=0;i<bl.length;i++){if(est(d,bl[i])!=="ok")return bl[i].id}return ""}
 var TXT_EST={ok:"OK",bad:"CON PROBLEMAS",no:"NO PUDE"};
 function repBloque(ses,b,d){
- var x=d.b[b.id]||{},L=["REPORTE CHECKLIST · SESIÓN "+ses+" · BLOQUE "+b.id+" · "+b.t,new Date().toLocaleString("es-AR"),"Resultado: "+(TXT_EST[x.e]||"SIN MARCAR"),""];
- b.pasos.forEach(function(p){L.push((d.h[p[0]]?"[x] ":"[ ] ")+p[1]+(d.n[p[0]]?"\n      nota: "+d.n[p[0]]:""))});
+ var x=d.b[b.id]||{},L=["REPORTE CHECKLIST · SESIÓN "+ses+" · BLOQUE "+b.id+" · "+b.t.replace(/\s*\(pasos[^)]*\)/,""),new Date().toLocaleString("es-AR"),"Resultado: "+(TXT_EST[x.e]||"SIN MARCAR"),""];
+ b.pasos.forEach(function(p,i){L.push((d.h[p[0]]?"[x] ":"[ ] ")+"Paso "+(i+1)+" del bloque · "+p[1]+(d.n[p[0]]?"\n      nota: "+d.n[p[0]]:""))});
  if(x.n)L.push("","Notas del bloque: "+x.n);
  if(x.s)L.push("","Salida pegada:","```",x.s,"```");
  return L.join("\n")}
 function copiar(txt,btn){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){if(btn){var t=btn.textContent;btn.textContent="Copiado";setTimeout(function(){btn.textContent=t},1500)}},function(){window.prompt("Copiá el reporte:",txt)})}
 function pintar(){
- var d=cargar(),ses=S.value,bl=bloquesDe(ses),ac=actual(d,bl),h="",tot=0,ok=0,chips="";
+ var d=cargar(),ses=S.value,bl=bloquesDe(ses),ac=actual(d,bl),h="",tot=0,ok=0,chips="",num=0;
  document.getElementById("aviso").innerHTML='<div class="note">'+esc(AVISOS[ses]||"")+(ac?" <b>Ahora: bloque "+ac+".</b>":" <b>Todos los bloques están en OK.</b>")+'</div>';
  bl.forEach(function(b){
   var e=est(d,b);chips+='<span class="chip '+e+(b.id===ac?" act":"")+'" data-ir="'+b.id+'">'+b.id+(e==="ok"?" ✔":(e==="bad"||e==="no")?" ✖":"")+'</span>';
-  h+='<section class="bloque" id="bl_'+b.id+'"><header><h2>Bloque '+esc(b.id)+' · '+esc(b.t)+'</h2><span class="estado '+e+'">'+(TXT_EST[e]||"PENDIENTE")+'</span></header><div class="cuerpo">';
+  var n0=num+1,n1=num+b.pasos.length;
+  h+='<section class="bloque" id="bl_'+b.id+'"><header><h2>Bloque '+esc(b.id)+' · '+esc(b.t.replace(/\s*\(pasos[^)]*\)/,""))+' (pasos '+n0+' a '+n1+')</h2><span class="estado '+e+'">'+(TXT_EST[e]||"PENDIENTE")+'</span></header><div class="cuerpo">';
   if(b.intro)h+='<div class="note">'+b.intro+'</div>';
-  b.pasos.forEach(function(p){tot++;var hecho=!!d.h[p[0]];if(hecho)ok++;
-   h+='<div class="paso'+(hecho?" hecho":"")+'"><input type="checkbox" data-id="'+p[0]+'"'+(hecho?" checked":"")+'><div class="tx"><b>'+esc(p[1])+'</b>'+(p[2]?'<small>'+esc(p[2])+'</small>':"")+
+  b.pasos.forEach(function(p){tot++;num++;var hecho=!!d.h[p[0]];if(hecho)ok++;
+   h+='<div class="paso'+(hecho?" hecho":"")+'"><input type="checkbox" data-id="'+p[0]+'"'+(hecho?" checked":"")+'><div class="tx"><b>Paso '+num+' · '+esc(p[1])+'</b>'+(p[2]?'<small>'+esc(p[2])+'</small>':"")+
     (p[3]?'<div class="cmd"><code>'+esc(p[3])+'</code><button class="mini sec" data-copiar="'+encodeURIComponent(p[3])+'">Copiar</button></div>':"")+
     '<input class="nota" type="text" data-nota="'+p[0]+'" placeholder="Nota (opcional): qué pasó, qué no coincidió..." value="'+esc(d.n[p[0]]||"")+'"></div></div>'});
   var x=d.b[b.id]||{};
