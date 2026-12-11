@@ -98,7 +98,7 @@ var BLOQ_ADMIN=[
   ["a7","Instalar Windows Terminal, Chrome y Brave para todos los usuarios","Brave: bajado con la cuenta de administración, como pediste. Edge ya viene con Windows.","winget install -e --id Microsoft.WindowsTerminal --scope machine\nwinget install -e --id Google.Chrome --scope machine\nwinget install -e --id Brave.Brave --scope machine"],
   ["a8","Instalar Google Drive para escritorio","Verificar: puede pedir reiniciar. No inicies sesión todavía: se hace en el bloque A3.","winget install -e --id Google.GoogleDrive"],
   ["a9","Verificar todo en una PowerShell NUEVA","Pegá la salida.","python --version; git --version; node --version; (ffmpeg -version | Select-Object -First 1); Get-ChildItem \"$env:ProgramFiles\\BraveSoftware\" -ErrorAction SilentlyContinue | Select-Object Name"]]},
- {id:"A3",t:"Tu sesión de administración: Drive, Claude, Chrome, Brave y carpeta (pasos 10 a 18)",intro:"Son los pasos que detectaste, en tu orden (más el 06 bis de Brave). Como tu cuenta es la misma para ADMIN y GABI, se hacen una sola vez y después los marcás también en la lista de GABI.",salida:false,pasos:[
+ {id:"A3",t:"Tu sesión de administración: Drive, Claude, Chrome, Brave, carpeta y barra de tareas (pasos 10 a 19)",intro:"Son los pasos que detectaste, en tu orden (más el 06 bis de Brave y el 07 bis de la barra de tareas). Como tu cuenta es la misma para ADMIN y GABI, se hacen una sola vez y después los marcás también en la lista de GABI.",salida:false,pasos:[
   ["a10","01 · Iniciar sesión en Drive con la cuenta de admin","admin@etyco.com.ar. Esperar a que se vea la carpeta ETYCO - PROYECTOS ECONOMICOS (la letra de unidad puede variar).",""],
   ["a11","02 · Descargar Claude con la cuenta de admin","Instalar Claude e iniciar sesión con admin@etyco.com.ar (misma cuenta en las 8 sesiones). Aclará en la nota si es la app de escritorio o Claude Code.",""],
   ["a12","03 · Cambiar el fondo de pantalla","",""],
@@ -107,6 +107,7 @@ var BLOQ_ADMIN=[
   ["a15","06 · Iniciar STARTME","",""],
   ["a15b","06 bis · BRAVE: abrirlo y dejarlo listo con STARTME, LastPass y Claude","Brave ya quedó instalado en el bloque A2. Acá, adentro de Brave: (1) iniciar STARTME, (2) iniciar LastPass, (3) instalar la extensión de Claude e iniciar sesión con admin@etyco.com.ar. Marcá en la nota si algo no entra.",""],
   ["a16","07 · Anclar la carpeta ETYCO","Al Acceso rápido del Explorador.",""],
+  ["a16b","07 bis · Anclar a la barra de tareas: Recortes, Chrome y Brave","Buscar cada programa en el menú Inicio, clic derecho y Anclar a la barra de tareas. Recortes es la herramienta para sacar capturas (las que se mandan por WhatsApp Web al ejecutivo).",""],
   ["a17","08 · Code en PowerShell","PowerShell 5.1 normal (sin administrador). Escribir claude e iniciar sesión con admin@etyco.com.ar si lo pide.","claude"]]},
  {id:"A4",t:"Sistema base y skills con el texto de instalación (pasos 18 a 22)",intro:"Dentro del Code de esta sesión (el que abriste en A3). El texto hace las simulaciones y te pregunta por cuadros; respondé ahí. <b>Desde acá el Code del servidor me manda el reporte solo por Drive.</b>",salida:false,pasos:[
   ["a18","Pegar el texto de instalación en el chat del Code","Archivo: "+TEXTO_INST+". Responder los cuadros que haga.",""],
@@ -123,7 +124,7 @@ var BLOQ_ADMIN=[
   ["a28","REPORTE final de ADMIN y aviso a Gabi","Escribir REPORTE en el Code y copiar el reporte de la sesión desde este checklist.",REP+" reporte --bloque A5"]]}
 ];
 var BLOQ_STD=[
- {id:"S1",t:"Tu entorno (pasos 1 a 8)",intro:"Los pasos que detectaste, en tu orden (más el 06 bis de Brave). Abrí este checklist siempre con el mismo navegador en esta sesión (el avance se guarda en ese navegador). <b>Si Escritorio remoto te dice que la cuenta se bloqueó (error 0xd07):</b> casi siempre es una contraseña vieja guardada en tu PC. Esperá unos 15 minutos sin reintentar, borrá la credencial guardada (en una consola de tu PC: <code>cmdkey /delete:TERMSRV/&lt;IP del servidor&gt;</code>) y escribí el usuario y la contraseña a mano.",salida:false,pasos:[
+ {id:"S1",t:"Tu entorno (pasos 1 a 8)",intro:"Los pasos que detectaste, en tu orden (más el 06 bis de Brave y el 07 bis de la barra de tareas). Abrí este checklist siempre con el mismo navegador en esta sesión (el avance se guarda en ese navegador). <b>Si Escritorio remoto te dice que la cuenta se bloqueó (error 0xd07):</b> casi siempre es una contraseña vieja guardada en tu PC. Esperá unos 15 minutos sin reintentar, borrá la credencial guardada (en una consola de tu PC: <code>cmdkey /delete:TERMSRV/&lt;IP del servidor&gt;</code>) y escribí el usuario y la contraseña a mano.",salida:false,pasos:[
   ["s1","01 · Iniciar sesión en Drive con la cuenta de admin","admin@etyco.com.ar. Esperar que se vea ETYCO - PROYECTOS ECONOMICOS.",""],
   ["s2","02 · Descargar Claude con la cuenta de admin","Misma cuenta en todas las sesiones.",""],
   ["s3","03 · Cambiar el fondo de pantalla","",""],
@@ -132,6 +133,7 @@ var BLOQ_STD=[
   ["s6","06 · Iniciar STARTME","",""],
   ["s6b","06 bis · BRAVE: abrirlo y dejarlo listo con STARTME, LastPass y Claude","Adentro de Brave: (1) iniciar STARTME, (2) iniciar LastPass, (3) instalar la extensión de Claude e iniciar sesión con admin@etyco.com.ar. Marcá en la nota si algo no entra.",""],
   ["s7","07 · Anclar la carpeta ETYCO","Al Acceso rápido del Explorador.",""],
+  ["s7b","07 bis · Anclar a la barra de tareas: Recortes, Chrome y Brave","Buscar cada programa en el menú Inicio, clic derecho y Anclar a la barra de tareas. Recortes es la herramienta para sacar capturas (las que se mandan por WhatsApp Web al ejecutivo).",""],
   ["s8","08 · Code en PowerShell","PowerShell 5.1 normal. Escribir claude e iniciar sesión con admin@etyco.com.ar.","claude"]]},
  {id:"S2",t:"Instalación con el texto y reporte (pasos 9 a 13)",intro:"Dentro del Code de esta sesión. El texto instala el sistema base y las skills en TU perfil. Desde acá el Code manda el reporte solo por Drive.",salida:false,pasos:[
   ["s9","Pegar el texto de instalación en el chat del Code","Archivo: "+TEXTO_INST+". Responder los cuadros.",""],
