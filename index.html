@@ -87,7 +87,7 @@ var TEXTO_INST='_SKILLS ETYCO\\OFICIAL\\02 TEXTO PARA LA PC ETYCO.md (desde "INS
 var REP='python "$HOME/.claude/scripts/servidor_reporte.py"';
 /* paso: [id, texto, detalle, comando] */
 var BLOQ_ADMIN=[
- {id:"A1",t:"Diagnóstico y cuentas (pasos 1 a 4)",intro:"En el servidor, en tu sesión. Abrí <b>Windows PowerShell 5.1</b> (la de 64 bits, no x86 ni ISE) con clic derecho · <b>Ejecutar como administrador</b>. Usá Edge para abrir este checklist (ya viene con Windows).",pasos:[
+ {id:"A1",t:"Diagnóstico y cuentas (pasos 1 a 4)",intro:"En el servidor, en tu sesión. Abrí <b>Windows PowerShell 5.1</b> (la de 64 bits, no x86 ni ISE) con clic derecho · <b>Ejecutar como administrador</b>. Usá Edge para abrir este checklist (ya viene con Windows). <b>Si Escritorio remoto te dice que la cuenta se bloqueó (error 0xd07):</b> casi siempre es una contraseña vieja guardada en tu PC. Esperá unos 15 minutos sin reintentar, borrá la credencial guardada (en una consola de tu PC: <code>cmdkey /delete:TERMSRV/&lt;IP del servidor&gt;</code>) y escribí el usuario y la contraseña a mano.",pasos:[
   ["a1","Correr el diagnóstico y pegar la salida en el cuadro de abajo","Solo lee, no cambia nada. Con esto sé qué hay instalado, la memoria, el disco y si tu cuenta es administradora.",DIAG],
   ["a2","Confirmar que tu usuario figura en Administradores","Está al final de la salida del diagnóstico (net localgroup Administradores).",""],
   ["a3","Cuentas de Windows: borrar Ailu 3, Ailu 4, Titi 3 y Titi 4","Primero mirá que no tengan nada guardado: al borrar la cuenta se pierde su carpeta. Configuración · Cuentas · Otros usuarios · cuenta · Quitar. Quedan Juan, Maxi, Ailu 1, Ailu 2, Titi 1 y Titi 2.","Get-ChildItem C:\\Users | Select-Object Name,LastWriteTime"],
@@ -123,7 +123,7 @@ var BLOQ_ADMIN=[
   ["a28","REPORTE final de ADMIN y aviso a Gabi","Escribir REPORTE en el Code y copiar el reporte de la sesión desde este checklist.",REP+" reporte --bloque A5"]]}
 ];
 var BLOQ_STD=[
- {id:"S1",t:"Tu entorno (pasos 1 a 8)",intro:"Los pasos que detectaste, en tu orden (más el 06 bis de Brave). Abrí este checklist siempre con el mismo navegador en esta sesión (el avance se guarda en ese navegador).",salida:false,pasos:[
+ {id:"S1",t:"Tu entorno (pasos 1 a 8)",intro:"Los pasos que detectaste, en tu orden (más el 06 bis de Brave). Abrí este checklist siempre con el mismo navegador en esta sesión (el avance se guarda en ese navegador). <b>Si Escritorio remoto te dice que la cuenta se bloqueó (error 0xd07):</b> casi siempre es una contraseña vieja guardada en tu PC. Esperá unos 15 minutos sin reintentar, borrá la credencial guardada (en una consola de tu PC: <code>cmdkey /delete:TERMSRV/&lt;IP del servidor&gt;</code>) y escribí el usuario y la contraseña a mano.",salida:false,pasos:[
   ["s1","01 · Iniciar sesión en Drive con la cuenta de admin","admin@etyco.com.ar. Esperar que se vea ETYCO - PROYECTOS ECONOMICOS.",""],
   ["s2","02 · Descargar Claude con la cuenta de admin","Misma cuenta en todas las sesiones.",""],
   ["s3","03 · Cambiar el fondo de pantalla","",""],
