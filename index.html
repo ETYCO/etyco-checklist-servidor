@@ -80,7 +80,7 @@ Fuente: <code>01 CHECKLIST PC ETYCO.md</code>, <code>02 TEXTO PARA LA PC ETYCO.m
 <script>
 /* Orden de trabajo (Gabi, 14/12/2026): ADMIN (hecha), IMPOSITIVO 01, LABORAL 01, JUAN; despues MAXI, GABI y las demas */
 var SESIONES=[["ADMIN","1 · ADMIN · HISTORIAL (ya hecha, no repetir)"],["IMPOSITIVO 01","2 · Impositivo 01 · colaborador"],["LABORAL 01","3 · Laboral 01 · colaborador"],["JUAN","4 · Juan · ejecutivo"],["MAXI","5 · Maxi · ejecutivo"],["GABI","6 · Gabi · ejecutivo"],
- ["IMPOSITIVO 02","7 · Impositivo 02 · colaborador"],["IMPOSITIVO 03","8 · Impositivo 03 · colaborador"],["LABORAL 02","9 · Laboral 02 · colaborador"],["LABORAL 03","10 · Laboral 03 · colaborador"],["DANI","11 · Dani · contador asociado"]];
+ ["IMPOSITIVO 02","7 · Impositivo 02 · colaborador"],["IMPOSITIVO 03","8 · Impositivo 03 · colaborador"],["LABORAL 02","9 · Laboral 02 · colaborador"],["LABORAL 03","10 · Laboral 03 · colaborador"]];
 var DIAG='$PSVersionTable.PSVersion.ToString(); "64 bits: " + [Environment]::Is64BitProcess; whoami; "RAM GB: " + [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB); "Disco C libre GB: " + [math]::Round((Get-PSDrive C).Free/1GB); foreach($c in \'python\',\'git\',\'node\',\'ffmpeg\',\'claude\',\'gh\',\'winget\'){ "$c : " + ((Get-Command $c -ErrorAction SilentlyContinue).Source) }; (Get-CimInstance Win32_OperatingSystem).Caption; net localgroup Administradores';
 var TEXTO_INST='_SKILLS ETYCO\\OFICIAL\\02 TEXTO PARA LA PC ETYCO.md (desde "INSTALACIÓN DEL PAQUETE OFICIAL DE ETYCO EN ESTA PC")';
 var REP='python "$HOME/.claude/scripts/servidor_reporte.py"';
